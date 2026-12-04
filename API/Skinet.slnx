@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Skinet.Core/Skinet.Core.csproj" />
+  <Project Path="Skinet.Infrastructure/Skinet.Infrastructure.csproj" />
+  <Project Path="Skinet/Skinet.csproj" />
+</Solution>
