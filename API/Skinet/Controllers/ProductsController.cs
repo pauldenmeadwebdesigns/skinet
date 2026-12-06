@@ -2,25 +2,29 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Skinet.Core.Entities;
 using Skinet.Core.Interfaces;
+using Skinet.Core.Specifications;
 using Skinet.Infrastructure.Data;
 
 namespace Skinet.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProductsController(IProductRepository repo) : ControllerBase
+    public class ProductsController(IGenericRepository<Product> repo) : ControllerBase
     {
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts(string? brand, string? type, string? sort)
         {
-            return Ok(await repo.GetProductsAsync(brand, type, sort));
+            var spec = new ProductSpecification(brand, type, sort);
+
+            var products = await repo.ListAllAsync(spec);
+            return Ok(products);
         }
 
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Product>> GetProduct(int id)
         {
-            var product = await repo.GetProductByIdAsync(id);
+            var product = await repo.GetByIdAsync(id);
 
             if (product == null)
                 return NotFound();
@@ -31,9 +35,9 @@ namespace Skinet.Controllers
         [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct(Product product)
         {
-            repo.AddProduct(product);
+            repo.Add(product);
 
-            if (await repo.SaveChangesAsync())
+            if (await repo.SaveAllAsync())
                 return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
 
             return BadRequest("Problem creating product");
@@ -42,12 +46,12 @@ namespace Skinet.Controllers
         [HttpPut("{id:int}")]
         public async Task<ActionResult> UpdateProduct(int id, Product product)
         {
-            if (product.Id != id || !repo.ProductExists(id))
+            if (product.Id != id || !repo.Exists(id))
                 return BadRequest("Cannot update this product");
 
-            repo.UpdateProduct(product);
+            repo.Update(product);
 
-            if (await repo.SaveChangesAsync())
+            if (await repo.SaveAllAsync())
                 return NoContent();
 
             return BadRequest("Error updating the product");
@@ -56,12 +60,12 @@ namespace Skinet.Controllers
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> DeleteProduct(int id)
         {
-            var product = await repo.GetProductByIdAsync(id);
+            var product = await repo.GetByIdAsync(id);
             if (product == null)
                 return NotFound();
 
-            repo.DeleteProduct(product);
-           if (await repo.SaveChangesAsync())
+            repo.Remove(product);
+           if (await repo.SaveAllAsync())
                 return NoContent();
 
             return BadRequest("Error removing the product");
@@ -70,7 +74,8 @@ namespace Skinet.Controllers
         [HttpGet("brands")]
         public async Task<ActionResult<IReadOnlyList<string>>> GetBrands()
         {
-            return Ok(await repo.GetBrandsAsync());
+            var spec = new BrandListSpecification();
+            return Ok(await repo.ListAllAsync(spec));
         }
 
         
@@ -78,7 +83,8 @@ namespace Skinet.Controllers
         [HttpGet("types")]
         public async Task<ActionResult<IReadOnlyList<string>>> GetTypes()
         {
-            return Ok(await repo.GetTypesAsync());
+            TypeListSpecification? spec = new();
+            return Ok(await repo.ListAllAsync(spec));
         }
 
 
