@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Skinet.Core.Interfaces;
 using Skinet.Infrastructure.Data;
+using Skinet.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,14 +16,15 @@ builder.Services.AddDbContext<StoreContext>(opts =>
 
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddCors();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
-app.UseHttpsRedirection();
+app.UseMiddleware<ExceptionMiddleware>();
 
-app.UseAuthorization();
+app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200", "https://localhost:4200"));
 
 app.MapControllers();
 
