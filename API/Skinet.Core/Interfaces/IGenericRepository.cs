@@ -19,4 +19,5 @@ public interface IGenericRepository<TEntity> where TEntity : BaseEntity
     void Remove(TEntity entity);
     Task<bool> SaveAllAsync();
     bool Exists(int id);
+    Task<int> CountAsync(ISpecification<TEntity> spec);
 }

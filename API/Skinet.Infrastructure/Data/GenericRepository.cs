@@ -13,6 +13,14 @@ public class GenericRepository<TEntity>(StoreContext context) : IGenericReposito
         dbset.Add(entity);
     }
 
+    public async Task<int> CountAsync(ISpecification<TEntity> spec)
+    {
+        var query = dbset.AsQueryable();
+
+        query = spec.ApplyCriteria(query);
+        return await query.CountAsync();
+    }
+
     public bool Exists(int id)
     {
         return dbset.Any(x => x.Id == id);
