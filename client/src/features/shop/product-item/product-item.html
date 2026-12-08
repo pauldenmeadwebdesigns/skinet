@@ -1,5 +1,5 @@
 @if(product(); as product) {
-<mat-card appearance="raised">
+<mat-card appearance="raised" class="cursor-pointer transition duration-300 ease-in-out hover:-translate-y-1" routerLink="/shop/{{ product.id }}">
     <img [src]="product.pictureUrl" [alt]="product.name">
     <mat-card-content class="mt-2">
         <h6 class="text-sm font-semibold uppercase line-clamp-1">{{ product.name }}</h6>
