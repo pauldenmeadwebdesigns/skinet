@@ -1,0 +1,16 @@
+import { Component, input } from '@angular/core';
+import { Product } from '../../../core/product.model';
+import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
+import { CurrencyPipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+
+@Component({
+  selector: 'app-product-item',
+  imports: [MatCard, MatCardContent, CurrencyPipe, MatCardActions, MatButton, MatIcon],
+  templateUrl: './product-item.html',
+  styleUrl: './product-item.scss',
+})
+export class ProductItem {
+  public product = input.required<Product>();
+}

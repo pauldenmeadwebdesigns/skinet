@@ -1,23 +1,4 @@
 <app-header />
-<div class="container pt-26">
-
-    <h1>Welcome to {{ title() }}</h1>
-
-    <ul>
-        @if(productsResource.isLoading()) {
-        <p>Loading...</p>
-        }
-
-        @if(productsResource.value()?.data; as products) {
-        <ul>
-            @for(product of products; track product.id) {
-            <li>{{ product.name }}</li>
-            }
-        </ul>
-        }
-
-        @if(productsResource.error()) {
-        <span class="text-error">Failed to load products</span>
-        }
-    </ul>
+<div class="container pt-26 mx-10">
+    <app-shop />
 </div>

@@ -1,19 +1,12 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Header } from './layout/header/header';
-import { HttpClient, httpResource } from '@angular/common/http';
-import { Pagination } from '../shared/pagination.model';
-import { Product } from '../core/product.model';
+import { Shop } from '../features/shop/shop';
 
 @Component({
-  imports: [Header],
+  imports: [Header, Shop],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  private baseUrl = 'https://localhost:5001/api';
-  protected readonly title = signal('Skinet');
-  protected productsResource = httpResource<Pagination<Product>>(() => this.baseUrl + '/products')
-
-
 }
