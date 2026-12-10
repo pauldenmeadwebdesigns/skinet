@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { httpResource } from '@angular/common/http';
-import { Product } from '../../../core/product.model';
+import { Product } from '../../../core/models/product.model';
 import { CurrencyPipe } from '@angular/common';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';

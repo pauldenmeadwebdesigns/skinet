@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { ShopService } from '../../core/shop.service';
+import { ShopService } from '../../core/services/shop.service';
 import { MatCard } from '@angular/material/card';
 import { ProductItem } from './product-item/product-item';
 import { MatDialog } from '@angular/material/dialog';

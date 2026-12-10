@@ -1,8 +1,8 @@
 <div class="flex flex-col gap-3">
     <div class="flex justify-between items-center">
-        <mat-paginator class="bg-(--sys-container-on-low)!" (page)="onPaginationEvent($event)" [length]="shopSvc.productsResource.value()?.count ?? 0"
-            [pageSize]="shopSvc.shopParams().pageSize" [showFirstLastButtons]="true"
-            [pageSizeOptions]="pageSizeOptions" [pageIndex]="shopSvc.shopParams().pageNumber - 1"
+        <mat-paginator class="bg-(--sys-container-on-low)!" (page)="onPaginationEvent($event)" [length]="shopSvc.displayedProducts()?.count ?? 0"
+            [pageSize]="shopSvc.displayedProducts()?.pageSize" [showFirstLastButtons]="true"
+            [pageSizeOptions]="pageSizeOptions" [pageIndex]="(shopSvc.displayedProducts()?.pageIndex ?? 1) - 1"
             aria-label="select page" />
 
         <form (submit)="onSearchChange($event)" class="relative flex items-center flex-1 mx-4">
@@ -28,8 +28,8 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-5 gap-4">
-        @for(product of shopSvc.productsResource.value()?.data; track product.id) {
+    <div class="grid grid-cols-5 gap-4 transition-opacity" [class.opacity-50]="shopSvc.productsResource.isLoading()">
+        @for(product of shopSvc.displayedProducts()?.data; track product.id) {
         <app-product-item [product]="product" />
         }
     </div>

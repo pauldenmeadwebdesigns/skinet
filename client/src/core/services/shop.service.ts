@@ -1,9 +1,9 @@
 import { HttpParams, httpResource } from '@angular/common/http';
-import { Service, signal } from '@angular/core';
-import { Pagination } from '../shared/pagination.model';
-import { Product } from './product.model';
-import { environment } from '../environments/environment';
-import { ShopParams } from './shop-params.model';
+import { linkedSignal, Service, signal } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Pagination } from '../../shared/pagination.model';
+import { Product } from '../models/product.model';
+import { ShopParams } from '../models/shop-params.model';
 
 @Service()
 export class ShopService {
@@ -39,4 +39,8 @@ export class ShopService {
 
     readonly brandsResource = httpResource<string[]>(() => `${this.baseUrl}/products/brands`);
     readonly typesResource = httpResource<string[]>(() => `${this.baseUrl}/products/types`);
+    readonly displayedProducts = linkedSignal<Pagination<Product> | undefined, Pagination<Product> | undefined>({
+        source: () => this.productsResource.value(),
+        computation: (value, prev) => value ?? prev?.value
+    });
 }
