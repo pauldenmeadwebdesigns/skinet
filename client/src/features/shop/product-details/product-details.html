@@ -9,15 +9,19 @@
                         <p class="text-3xl font-extrabold">{{ product.price | currency }}</p>
                     </div>
                     <div class="flex gap-4 mt-6">
-                        <button mat-flat-button class="h-14!">
+                        <button mat-flat-button class="h-14!" (click)="updateCart()" [disabled]="(quantity() === quantityInCart()) || cartSvc.loading()">
                             <mat-icon>shopping_cart</mat-icon>
-                            Add to cart
+                            {{ quantityInCart() > 0 ? 'Update cart' : 'Add to cart'}}
                         </button>
                         <mat-form-field appearance="outline" class="flex ">
                             <mat-label>Quantity</mat-label>
-                            <input matInput type="number">
+                            <input matInput [formField]="quantityField" type="number">
                         </mat-form-field>
                     </div>
+
+                    @if(quantityInCart() > 0) {
+                        <p class="font-light text-sm">{{ quantityInCart() }} already in your cart</p>
+                    }
 
                     <mat-divider class="my-6!"/>
                     <p class="">
