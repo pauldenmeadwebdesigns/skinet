@@ -1,15 +1,19 @@
 <section>
-    <div class="mx-10">
-        <div class="flex w-full items-start gap-6">
-            <div class="w-3/4">
-                @for (item of cartSvc.cartResource.value()?.items; track item.productId) {
-                <app-cart-item [item]="item"></app-cart-item>
-                }
-            </div>
-
-            <div class="w-1/4">
-                <app-order-summary />
+    @if(!cartSvc.cartResource.value()) {
+        <app-empty-state message="Your shopping cart is empty" icon="shopping_cart_off" actionText="Go to shop" (action)="onAction()"/>
+    } @else {
+        <div class="mx-10">
+            <div class="flex w-full items-start gap-6">
+                <div class="w-3/4">
+                    @for (item of cartSvc.cartResource.value()?.items; track item.productId) {
+                    <app-cart-item [item]="item"></app-cart-item>
+                    }
+                </div>
+    
+                <div class="w-1/4">
+                    <app-order-summary />
+                </div>
             </div>
         </div>
-    </div>
+    }
 </section>
